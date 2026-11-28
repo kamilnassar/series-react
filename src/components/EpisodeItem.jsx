@@ -1,9 +1,9 @@
-function EpisodeItem(title, rating, duration) {
-  let votes = 0;
+function EpisodeItem({ title, rating, duration }) {
+
+const [votes, setVotes] = useState(0);
 
   const addVote = () => {
-    votes = votes + 1;
-    console.log("votes:", votes);
+    setVotes(prev => prev + 1);
   };
 
   return (
