@@ -19,3 +19,5 @@ setVotes((prev) => prev + 1);
 
 #bug: 4
 added >0 to "{seasons.length>0 &&" for SeasonLists
+
+##!!! sorry I did parts A, B but I forgot to do commits for them :( !!!##
