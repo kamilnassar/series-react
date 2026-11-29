@@ -16,3 +16,4 @@ const addVote = () => {
 setVotes((prev) => prev + 1);
 };
 }
+
