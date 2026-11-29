@@ -4,27 +4,42 @@ import { series } from './data/series';
 import SeriesCard from './components/SeriesCard';
 
 function App() {
-  let arr = [...series]
-  const [avalable,IsAvalable] = useState(false);
-
-  if(avalable === true)
+  //const [avalable,IsAvalable] = useState(false);
+  const [avalable, setAvalable] = useState(false);  
+  const [sorted, setSorted] = useState(false);  
+  
+  let DisplayArr = [...series]
+  
+  if (avalable === true)
     filtered();
 
   function filtered(){
-    arr = arr.filter(s => s.ended === false)
-  }
+    DisplayArr = DisplayArr.filter(s => s.ended === false)
+    }
 
   function IsAvalableFunc(){
-    IsAvalable(!avalable)
+    setAvalable(!avalable)
+  }
+  /*---------*/
+  
+  if (sorted === true)
+    isSOrted();
+
+  function isSOrted(){
+    DisplayArr = DisplayArr.sort((a, b) => a.startYear - b.startYear)
+    }
+
+  function sortByYear(){
+    setSorted(!sorted)
   }
   return(
       <main className="page">
         <h2 className="page__title">הסדרות (5)</h2>
-        <SeriesList list={arr}/>
         <div className="toolbar">
           <button className="btn" onClick={IsAvalableFunc}>רק סדרות משודרות</button>
-          <button className="btn">מיון לפי שנה</button>
-        </div>  
+          <button className="btn" onClick={sortByYear}>מיון לפי שנה</button>
+        </div>
+        <SeriesList list={DisplayArr}/>
       </main>
 )}
 

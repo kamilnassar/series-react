@@ -5,7 +5,7 @@ import { platform, series } from '../data/series'
 function SeriesList({list}) {
   return (
     <section className="series-list">
-        {series.map((item) => (
+        {list.map((item) => (
         <SeriesCard
             key={item.id}
             title={item.title}

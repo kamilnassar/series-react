@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 function EpisodeItem({ title, rating, duration }) {
 
 const [votes, setVotes] = useState(0);
